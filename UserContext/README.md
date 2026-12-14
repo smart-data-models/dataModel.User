@@ -7,7 +7,7 @@ Version: 0.0.2
 Information on the context of an anonymized in a given point in time
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.User/UserContext/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.User/UserContext/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.User/blob/master/UserContext/doc/spec.md)
 

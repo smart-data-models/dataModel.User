@@ -1,52 +1,92 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    UserContext: 
-      $ref: "https://smart-data-models.github.io/dataModel.User/UserContext/model.yaml#/UserContext"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.User/UserContext/swagger.yaml
 info:
-  description:  |
-    Information on the context of an anonymized in a given point in time
   title: UserContext
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - UserContext
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.User/UserContext/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.User/UserContext/examples/example-normalized.jsonld"
+  description: Information on the context of an anonymized in a given point in time
+  version: 0.0.2
+externalDocs:
+  description: UserContext data model
+  url: https://github.com/smart-data-models/dataModel.User/tree/master/UserContext
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getUserContextEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - UserContext
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/UserContext'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.User/UserContext/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:UserContext:UserContext1
+                    type: UserContext
+                    location:
+                      coordinates:
+                      - -4.754444444
+                      - 41.640833333
+                      type: Point
+                    refActivity: urn:ngsi-ld:Activity:UserActivity1
+                    refUser: urn:ngsi-ld:User:User1
+                    refUserDevice: urn:ngsi-ld:UserDevice:Device1
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.User/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.User/UserContext/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:UserContext:UserContext1
+                    type: UserContext
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -4.754444444
+                        - 41.640833333
+                    refActivity:
+                      type: Relationship
+                      object: urn:ngsi-ld:Activity:UserActivity1
+                    refUser:
+                      type: Relationship
+                      object: urn:ngsi-ld:User:User1
+                    refUserDevice:
+                      type: Relationship
+                      object: urn:ngsi-ld:UserDevice:Device1
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.User/master/context.jsonld
+components:
+  schemas:
+    UserContext:
+      $ref: https://smart-data-models.github.io/dataModel.User/UserContext/model.yaml#/UserContext

@@ -7,7 +7,7 @@ Version: 0.1.1
 Information on the current activity performed by an anonymized user in a given point in time
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.User/Activity/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.User/Activity/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.User/blob/master/Activity/doc/spec.md)
 
